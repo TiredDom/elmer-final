@@ -25,6 +25,7 @@ class ExpenseController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'category' => ['required', 'string', 'in:Travel,Meals,Office Supplies,Entertainment,Utilities,Other'],
             'description' => ['nullable', 'string', 'max:1000'],
             'amount' => ['required', 'numeric', 'gt:0'],
         ]);

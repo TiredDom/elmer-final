@@ -70,7 +70,13 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-sm text-gray-600">{{ authStore.user?.name }}</span>
+                    <router-link
+                        to="/profile"
+                        class="text-sm text-gray-600 hover:text-gray-900"
+                        :class="$route.path === '/profile' ? 'text-indigo-600 font-medium' : ''"
+                    >
+                        {{ authStore.user?.name }}
+                    </router-link>
                     <span
                         v-if="authStore.isAdmin"
                         class="px-2 py-1 text-xs font-medium bg-indigo-100 text-indigo-800 rounded-full"

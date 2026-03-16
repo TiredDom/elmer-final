@@ -35,6 +35,7 @@
                         <tr>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
@@ -48,6 +49,7 @@
                                 <p class="text-sm font-medium text-gray-900">{{ expense.title }}</p>
                                 <p class="text-xs text-gray-500">{{ expense.description || 'No description' }}</p>
                             </td>
+                            <td class="px-4 py-3 text-sm text-gray-500">{{ expense.category || '-' }}</td>
                             <td class="px-4 py-3 text-sm font-medium text-gray-900">₱{{ formatAmount(expense.amount) }}</td>
                             <td class="px-4 py-3">
                                 <StatusBadge :status="expense.status" />
