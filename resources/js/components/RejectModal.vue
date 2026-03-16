@@ -42,7 +42,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps({
     expense: Object,
@@ -53,6 +53,12 @@ const emit = defineEmits(['close', 'reject']);
 const reason = ref('');
 const error = ref('');
 const loading = ref(false);
+
+watch(() => props.expense, () => {
+    reason.value = '';
+    error.value = '';
+    loading.value = false;
+});
 
 const formatAmount = (amount) => {
     return parseFloat(amount).toLocaleString('en-PH', { minimumFractionDigits: 2 });
