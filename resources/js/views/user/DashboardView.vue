@@ -73,6 +73,7 @@
                     <thead>
                         <tr>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
@@ -81,6 +82,7 @@
                     <tbody class="divide-y divide-gray-200">
                         <tr v-for="expense in expenseStore.expenses.slice(0, 5)" :key="expense.id">
                             <td class="px-4 py-3 text-sm text-gray-900">{{ expense.title }}</td>
+                            <td class="px-4 py-3 text-sm text-gray-500">{{ expense.category || '-' }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900">₱{{ formatAmount(expense.amount) }}</td>
                             <td class="px-4 py-3">
                                 <StatusBadge :status="expense.status" />

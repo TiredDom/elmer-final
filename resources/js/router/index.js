@@ -43,6 +43,12 @@ const routes = [
         meta: { requiresAuth: true },
     },
     {
+        path: '/profile',
+        name: 'profile',
+        component: () => import('../views/user/ProfileView.vue'),
+        meta: { requiresAuth: true },
+    },
+    {
         path: '/admin',
         name: 'admin.dashboard',
         component: () => import('../views/admin/AdminDashboardView.vue'),
